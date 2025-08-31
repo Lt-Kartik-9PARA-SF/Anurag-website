@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yesha Estates Solutions | Real Estate Broker in Zirakpur, Punjab</title>
+  <meta name="description" content="Trusted real estate broker in Zirakpur, Punjab. Buy, sell, or rent residential and commercial properties. Get a free consultation today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#1f6feb;        /* primary */
+      --brand-dark:#194fb9;   /* darker accent */
+      --ink:#0f172a;          /* text */
+      --muted:#475569;        /* muted text */
+      --bg:#ffffff;           /* background */
+      --card:#f8fafc;         /* card bg */
+      --ring:#dbeafe;         /* focus ring */
+      --accent:#10b981;       /* accent/cta */
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji','Segoe UI Emoji'; color:var(--ink); background:var(--bg);
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    /* Header */
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    header{
+      position:sticky; top:0; z-index:50; background:#ffffffcc; backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid #e5e7eb;
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    .logo{display:flex; align-items:center; gap:12px}
+    .logo-mark{width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg, var(--brand), var(--accent)); display:grid; place-items:center; color:#fff; font-weight:800}
+    .logo h1{font-size:1.1rem; margin:0}
+    .menu{display:flex; gap:18px}
+    .menu a{padding:8px 12px; border-radius:10px; font-weight:600; color:var(--muted)}
+    .menu a:hover{color:var(--ink); background:#f1f5f9}
+    .cta{display:inline-block; padding:10px 16px; background:var(--brand); color:#fff; border-radius:12px; font-weight:700}
+    .cta:hover{background:var(--brand-dark)}
+
+    /* Hero */
+    .hero{position:relative; isolation:isolate; overflow:hidden}
+    .hero-inner{display:grid; grid-template-columns:1.1fr 0.9fr; gap:28px; align-items:center; padding:56px 0 42px}
+    .badge{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border-radius:999px; background:#ecfeff; color:#075985; font-weight:700; font-size:.82rem}
+    .hero h2{font-size:clamp(1.8rem, 4vw, 3rem); margin:12px 0 10px}
+    .hero p{color:var(--muted); font-size:1.05rem}
+    .hero .actions{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap}
+    .ghost{padding:10px 16px; border:1px solid #e2e8f0; border-radius:12px; font-weight:700}
+    .ghost:hover{border-color:#cbd5e1; background:#f8fafc}
+    .hero-card{background:linear-gradient(180deg, #f8fafc, #eef2ff); padding:18px; border-radius:18px; border:1px solid #e5e7eb; box-shadow:0 10px 30px rgba(2,6,23,.05)}
+
+    /* Sections */
+    section{padding:56px 0}
+    .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:22px}
+    .section-head h3{margin:0; font-size:1.6rem}
+    .grid{display:grid; gap:16px}
+    .grid-3{grid-template-columns:repeat(3, 1fr)}
+    .grid-2{grid-template-columns:repeat(2, 1fr)}
+    @media (max-width:880px){
+      .hero-inner{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .menu{display:none}
+    }
+
+    /* Cards */
+    .card{background:var(--card); border:1px solid #e5e7eb; border-radius:18px; overflow:hidden}
+    .card-body{padding:16px}
+    .pill{display:inline-block; background:#e0f2fe; color:#075985; padding:4px 10px; border-radius:999px; font-size:.8rem; font-weight:700}
+    .meta{display:flex; gap:12px; flex-wrap:wrap; color:#334155; font-size:.9rem}
+    .meta span{display:inline-flex; align-items:center; gap:6px}
+
+    /* Listing */
+    .price{font-weight:800; font-size:1.1rem}
+
+    /* Testimonials */
+    .quote{font-size:1.05rem; color:#334155}
+
+    /* Contact */
+    .contact-wrap{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+    .form{background:var(--card); padding:18px; border:1px solid #e5e7eb; border-radius:18px}
+    .field{margin-bottom:12px}
+    .label{font-weight:700; font-size:.9rem}
+    input, textarea, select{width:100%; padding:12px 14px; border-radius:12px; border:1px solid #cbd5e1; outline:none; font:inherit; background:#fff}
+    input:focus, textarea:focus, select:focus{border-color:var(--brand); box-shadow:0 0 0 4px var(--ring)}
+    .submit{width:100%; padding:12px 16px; border:none; border-radius:12px; font-weight:800; background:var(--accent); color:#fff; cursor:pointer}
+    .submit:hover{filter:brightness(0.95)}
+    .small{color:#64748b; font-size:.85rem}
+
+    /* Footer */
+    footer{border-top:1px solid #e5e7eb; padding:26px 0; color:#475569}
+
+    /* Utilities */
+    .shadow{box-shadow:0 10px 30px rgba(2,6,23,.06)}
+    .rounded{border-radius:18px}
+    .hide{display:none}
+    .success{background:#ecfdf5; border:1px solid #86efac; padding:12px 14px; border-radius:12px; color:#166534; font-weight:700}
+    .error{background:#fef2f2; border:1px solid #fecaca; padding:12px 14px; border-radius:12px; color:#7f1d1d; font-weight:700}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-mark">ZR</div>
+        <h1>Yesha Estates Solutions</h1>
+      </div>
+      <nav class="menu">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#listings">Listings</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact" class="cta">Enquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="badge">🌇 Zirakpur, Punjab • Since 2016</span>
+        <h2>Your trusted real estate partner in Zirakpur</h2>
+        <p>We help families and investors buy, sell, and rent the right property at the right price—across VIP Road, Chandigarh–Ambala Highway, Patiala Road, and prime Zirakpur sectors.</p>
+        <div class="actions">
+          <a href="#listings" class="cta">Explore Listings</a>
+          <a href="#contact" class="ghost">Get a Free Consultation</a>
+        </div>
+        <p class="small">RERA Registered • Transparent Pricing • End‑to‑End Assistance</p>
+      </div>
+      <div class="hero-card shadow">
+        <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=1600&auto=format&fit=crop" alt="Modern apartments in Zirakpur" class="rounded"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h3>About Yesha Estates Solutions</h3>
+        <span class="pill">Local Expertise</span>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-body">
+            <p>Yesha Estates Solutions is a full‑service real estate brokerage serving Zirakpur, Mohali, and Tricity. Our advisors combine hyper‑local knowledge with honest advice so you can make confident decisions—whether you're buying your first home or expanding your portfolio.</p>
+            <div class="meta" style="margin-top:10px">
+              <span>✅ RERA Regd.</span>
+              <span>🤝 500+ Clients Served</span>
+              <span>⭐ 4.9/5 Avg. Rating</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h4>Areas we cover</h4>
+            <p class="small">VIP Road • Gazipur • Dhakoli • Patiala Road • PR‑7 Airport Road • Chandigarh–Ambala Highway • Peer Muchalla • Highland Marg</p>
+            <h4 style="margin-top:10px">Property types</h4>
+            <p class="small">Apartments • Builder Floors • Villas • Plots • Showrooms • SCOs • Warehouses</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" style="background:#f8fafc">
+    <div class="container">
+      <div class="section-head">
+        <h3>What we do</h3>
+        <span class="pill">End‑to‑End Support</span>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1600&auto=format&fit=crop" alt="Buy property"/>
+          <div class="card-body">
+            <h4>Buy</h4>
+            <p class="small">Discover verified residential and commercial options with negotiated prices, site visits, and paperwork support.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1600&auto=format&fit=crop" alt="Sell property"/>
+          <div class="card-body">
+            <h4>Sell</h4>
+            <p class="small">Professional photos, listing promotion, and qualified buyer matching to close faster at the best value.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=1600&auto=format&fit=crop" alt="Rent property"/>
+          <div class="card-body">
+            <h4>Rent/Lease</h4>
+            <p class="small">Tenant screening and paperwork for apartments, showrooms, and offices along VIP Road and nearby micro‑markets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Listings -->
+  <section id="listings">
+    <div class="container">
+      <div class="section-head">
+        <h3>Featured Listings</h3>
+        <a class="ghost" href="#contact">Request Full Inventory →</a>
+      </div>
+      <div class="grid grid-3">
+        <!-- Listing 1 -->
+        <article class="card shadow">
+          <img src="https://images.unsplash.com/photo-1576941089067-2de3c901e126?q=80&w=1600&auto=format&fit=crop" alt="3BHK on VIP Road"/>
+          <div class="card-body">
+            <h4>3BHK, VIP Road</h4>
+            <p class="small">1,650 sq.ft • Semi‑furnished • Covered parking</p>
+            <div class="meta" style="margin:10px 0">
+              <span class="price">₹88.9 L</span>
+              <span>🚿 3</span>
+              <span>🛏️ 3</span>
+            </div>
+            <a class="cta" href="#contact">Enquire</a>
+          </div>
+        </article>
+        <!-- Listing 2 -->
+        <article class="card shadow">
+          <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600&auto=format&fit=crop" alt="Commercial Showroom Zirakpur"/>
+          <div class="card-body">
+            <h4>Showroom, Chandigarh–Ambala Hwy</h4>
+            <p class="small">Ground + Mezzanine • High footfall belt</p>
+            <div class="meta" style="margin:10px 0">
+              <span class="price">₹2.25 Cr</span>
+              <span>📐 900 sq.ft</span>
+            </div>
+            <a class="cta" href="#contact">Enquire</a>
+          </div>
+        </article>
+        <!-- Listing 3 -->
+        <article class="card shadow">
+          <img src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?q=80&w=1600&auto=format&fit=crop" alt="2BHK Zirakpur"/>
+          <div class="card-body">
+            <h4>2BHK, Patiala Road</h4>
+            <p class="small">New tower • Clubhouse • 24×7 security</p>
+            <div class="meta" style="margin:10px 0">
+              <span class="price">₹59.5 L</span>
+              <span>🚿 2</span>
+              <span>🛏️ 2</span>
+            </div>
+            <a class="cta" href="#contact">Enquire</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" style="background:#f8fafc">
+    <div class="container">
+      <div class="section-head">
+        <h3>What clients say</h3>
+        <span class="pill">4.9/5 Rated</span>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="card-body">
+            <p class="quote">“Smooth process from site visit to registry. Got a great deal on VIP Road!”</p>
+            <p class="small">— Aman, Zirakpur</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <p class="quote">“Professional team. Transparent pricing and genuine options only.”</p>
+            <p class="small">— Simran, Chandigarh</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <p class="quote">“Found a tenant for our showroom in less than two weeks.”</p>
+            <p class="small">— Manish, Mohali</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Enquiry -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h3>Enquiry Form</h3>
+        <span class="pill">Get a call back in 24 hrs</span>
+      </div>
+      <div class="contact-wrap">
+        <form id="enquiryForm" class="form shadow" method="post" action="#">
+          <!-- NOTE: To enable submissions, replace action="#" with your endpoint (Formspree, SheetDB, Make/Zapier webhook, or backend). -->
+          <div id="formAlert" class="hide"></div>
+
+          <div class="field">
+            <label class="label" for="name">Full Name*</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label class="label" for="phone">Phone*</label>
+            <input id="phone" name="phone" type="tel" placeholder="98765 43210" required pattern="^[0-9+\-()\s]{8,15}$" />
+          </div>
+          <div class="field">
+            <label class="label" for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label class="label" for="service">I’m looking to*</label>
+            <select id="service" name="service" required>
+              <option value="">Select an option</option>
+              <option>Buy</option>
+              <option>Sell</option>
+              <option>Rent / Lease</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="location">Preferred Location</label>
+            <input id="location" name="location" type="text" placeholder="e.g., VIP Road, Patiala Road, Airport Road" />
+          </div>
+          <div class="field">
+            <label class="label" for="budget">Budget (₹)</label>
+            <input id="budget" name="budget" type="number" min="0" step="10000" placeholder="e.g., 7500000" />
+          </div>
+          <div class="field">
+            <label class="label" for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us more about your requirements…"></textarea>
+          </div>
+          <div class="field">
+            <button class="submit" type="submit">Submit Enquiry</button>
+            <p class="small">By submitting, you agree to be contacted by Yesha Estates Solutions via phone/WhatsApp.</p>
+          </div>
+        </form>
+
+        <div class="card shadow">
+          <div class="card-body">
+            <h4>Visit us</h4>
+            <p class="small">SCO‑12, VIP Road, Zirakpur, Punjab 140603</p>
+            <div class="meta"><span>📞 +91 98765 43210</span><span>✉️ info@zirakpurrealty.in</span></div>
+            <div style="height:14px"></div>
+            <div class="rounded" style="overflow:hidden; border:1px solid #e5e7eb">
+              <iframe title="Map - Zirakpur" width="100%" height="280" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Zirakpur%2C%20Punjab&output=embed"></iframe>
+            </div>
+            <p class="small" style="margin-top:10px">Open: Mon–Sat, 10:00 AM – 7:00 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <span>© <span id="year"></span> Yesha Estates Solutions. All rights reserved.</span>
+      <span class="small">RERA Regd. • Privacy • Terms</span>
+    </div>
+  </footer>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Basic client-side form handling (demo only). Replace with real endpoint for production.
+    const form = document.getElementById('enquiryForm');
+    const alertBox = document.getElementById('formAlert');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Simple validation checks
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      const service = form.service.value;
+
+      if(!name || !phone || !service){
+        showAlert('Please fill the required fields (Name, Phone, Service).', 'error');
+        return;
+      }
+
+      // If you connect to Formspree / a webhook, POST FormData here.
+      // Example:
+      // const res = await fetch('YOUR_ENDPOINT', { method:'POST', body:new FormData(form) })
+      // const ok = res.ok
+
+      // Demo success state
+      form.reset();
+      showAlert('Thank you! Your enquiry has been submitted. We\'ll contact you shortly.', 'success');
+    });
+
+    function showAlert(msg, type){
+      alertBox.textContent = msg;
+      alertBox.className = type === 'success' ? 'success' : 'error';
+    }
+  </script>
+</body>
+</html>
